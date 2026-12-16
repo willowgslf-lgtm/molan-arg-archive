@@ -8,7 +8,6 @@ const entries = (await getCollection('archives')).sort((a, b) => {
   if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;
   return (b.data.date ?? '').localeCompare(a.data.date ?? '');
 });
-
 const types = Object.entries(typeLabels);
 const statuses = Object.entries(statusLabels);
 const eras = Object.entries(eraLabels).filter(([id]) => id !== 'all');
@@ -18,8 +17,7 @@ const eras = Object.entries(eraLabels).filter(([id]) => id !== 'all');
   <section class="panel bevel">
     <h1 class="panel-title">档案库 <span class="mono">ARCHIVE INDEX</span></h1>
     <div class="panel-body">
-      <p style="margin-top:0;">搜人名、地名、编号或章节关键词，也可以按年代和公开状态翻。</p>
-
+      <p style="margin-top:0;">人名、地名、编号、章节名，想到什么搜什么。也可以按年代和公开状态筛。</p>
       <div class="filter-bar" data-filter-root>
         <div class="field">
           <label for="archive-search">关键词</label>
@@ -46,20 +44,14 @@ const eras = Object.entries(eraLabels).filter(([id]) => id !== 'all');
             {eras.map(([value, label]) => <option value={value}>{label}</option>)}
           </select>
         </div>
-
         <p class="filter-result-note" data-filter-count style="grid-column:1/-1;margin-bottom:0;"></p>
-
-        <div class="entry-list" style="grid-column:1/-1;">
-          {entries.map((entry) => <ArchiveCard entry={entry} />)}
-        </div>
-
+        <div class="entry-list" style="grid-column:1/-1;">{entries.map((entry) => <ArchiveCard entry={entry} />)}</div>
         <div class="empty-state" data-filter-empty hidden style="grid-column:1/-1;">
           <h2>没有翻到对应档案</h2>
-          <p>可能是关键词写错了，也可能这一段还压在某个旧文档里，没来得及整理。</p>
+          <p>换个词试试。也可能这一段还压在旧文档里，没有搬进来。</p>
         </div>
       </div>
     </div>
   </section>
 </BaseLayout>
-
 <script src="../../scripts/filter.ts"></script>

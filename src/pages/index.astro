@@ -18,18 +18,14 @@ const base = import.meta.env.BASE_URL;
   <section class="panel bevel">
     <div class="panel-body">
       <h2 style="margin-top:0;font-size:clamp(26px,4vw,38px);line-height:1.25;">故事散在很多文件里，先把它们放回一张桌上。</h2>
-      <p style="max-width:720px;margin-bottom:16px;">
-        这里放《末栏》的情报、章节、时间线和人物。旧稿会按来源慢慢搬，缺的章节标缺，只有大纲的不冒充正文。
-      </p>
+      <p style="max-width:720px;margin-bottom:16px;">情报、章节、时间线和人物都在这里。旧稿按来源搬；缺了就写缺，只有大纲的，不替它补正文。</p>
       <form action={`${base}archive/`} method="get" role="search">
         <div class="filter-bar" style="margin:0;padding:0;background:transparent;border:0;box-shadow:none;">
           <div class="field" style="grid-column:1/-1;">
             <label for="home-search">搜索档案</label>
             <input id="home-search" name="q" type="search" placeholder="试搜：欧洲线、地火、计数、城市、角色名" />
           </div>
-          <div>
-            <button class="button primary" type="submit">进入档案库</button>
-          </div>
+          <div><button class="button primary" type="submit">进入档案库</button></div>
         </div>
       </form>
     </div>
@@ -38,20 +34,13 @@ const base = import.meta.env.BASE_URL;
   <div class="layout-grid">
     <div>
       <section class="panel bevel">
-        <h2 class="panel-title">最近更新 <span class="mono">LATEST FILES</span></h2>
-        <div class="panel-body">
-          <div class="entry-list">
-            {latest.map((entry) => <ArchiveCard entry={entry} />)}
-          </div>
-        </div>
+        <h2 class="panel-title">最近整理 <span class="mono">LATEST FILES</span></h2>
+        <div class="panel-body"><div class="entry-list">{latest.map((entry) => <ArchiveCard entry={entry} />)}</div></div>
       </section>
-
       <section class="panel bevel">
         <h2 class="panel-title">剧情卷宗 <span class="mono">STORY</span></h2>
         <div class="panel-body">
-          <div class="entry-list">
-            {stories.map((entry) => <ArchiveCard entry={entry} />)}
-          </div>
+          <div class="entry-list">{stories.map((entry) => <ArchiveCard entry={entry} />)}</div>
           <p style="margin-bottom:0;"><a href={`${base}story/`}>查看全部剧情资料 →</a></p>
         </div>
       </section>
@@ -62,41 +51,25 @@ const base = import.meta.env.BASE_URL;
         <h2 class="panel-title">快捷入口</h2>
         <div class="panel-body">
           <div class="quick-grid">
-            <a class="quick-link" href={`${base}archive/`}>
-              <strong>档案库</strong>
-              <span>按类型、状态、年代筛选</span>
-            </a>
-            <a class="quick-link" href={`${base}timeline/`}>
-              <strong>时间线</strong>
-              <span>把各卷事件放到一起看</span>
-            </a>
-            <a class="quick-link" href={`${base}characters/`}>
-              <strong>人物志</strong>
-              <span>目标、弱点、关系和说话方式</span>
-            </a>
-            <a class="quick-link" href={`${base}feedback/`}>
-              <strong>纠错补稿</strong>
-              <span>发邮件或提交 Issue</span>
-            </a>
+            <a class="quick-link" href={`${base}archive/`}><strong>档案库</strong><span>按类型、年代和公开状态翻</span></a>
+            <a class="quick-link" href={`${base}timeline/`}><strong>时间线</strong><span>各卷的事，按时间排在一起</span></a>
+            <a class="quick-link" href={`${base}characters/`}><strong>人物志</strong><span>想要什么，怕什么，和谁有旧账</span></a>
+            <a class="quick-link" href={`${base}feedback/`}><strong>纠错补稿</strong><span>缺章、错名、时间对不上</span></a>
           </div>
         </div>
       </section>
-
       <section class="panel bevel">
         <h2 class="panel-title">人物资料</h2>
         <div class="panel-body">
-          <div class="entry-list">
-            {characters.map((entry) => <ArchiveCard entry={entry} />)}
-          </div>
+          <div class="entry-list">{characters.map((entry) => <ArchiveCard entry={entry} />)}</div>
           <p style="margin-bottom:0;"><a href={`${base}characters/`}>进入人物志 →</a></p>
         </div>
       </section>
-
       <section class="panel bevel">
         <h2 class="panel-title">整理口径</h2>
         <div class="panel-body">
-          <p style="margin-top:0;">有原文的标来源，只有大纲的标大纲。名字和时间对不上时，先保留旧说法。</p>
-          <p style="margin-bottom:0;">以后做任务，也从人物的目标和关系里找，不另起炉灶。</p>
+          <p style="margin-top:0;">有原文的标来源，只有大纲的标大纲。名字和年份对不上时，先把几种说法和出处留下。</p>
+          <p style="margin-bottom:0;">人物页不只记身份，也记他想要什么、怕什么、欠着谁的情。</p>
         </div>
       </section>
     </aside>
