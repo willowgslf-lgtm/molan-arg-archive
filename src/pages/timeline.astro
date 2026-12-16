@@ -8,16 +8,12 @@ import { confidenceLabels, eraLabels } from '../data/labels';
   <section class="panel bevel">
     <h1 class="panel-title">时间线 <span class="mono">CHRONOLOGY</span></h1>
     <div class="panel-body">
-      <p style="margin-top:0;">各卷的纪年方式还没完全统一。标“待校”的事件先保留旧稿说法，不硬排成精确日期。</p>
-
+      <p style="margin-top:0;">各卷纪年还没统一。标为待校的事件，先保留旧稿里的时间，不硬填精确日期。</p>
       <div class="timeline-toolbar" role="group" aria-label="按年代筛选">
         {eras.map((era, index) => (
-          <button type="button" data-era-filter={era.id} aria-pressed={index === 0 ? 'true' : 'false'}>
-            {era.label}
-          </button>
+          <button type="button" data-era-filter={era.id} aria-pressed={index === 0 ? 'true' : 'false'}>{era.label}</button>
         ))}
       </div>
-
       <ol class="timeline">
         {timelineEvents.map((event) => (
           <li class={`timeline-item ${event.confidence}`} data-era={event.era}>
@@ -30,40 +26,33 @@ import { confidenceLabels, eraLabels } from '../data/labels';
             <h3>{event.title}</h3>
             <p>{event.summary}</p>
             {event.related && event.related.length > 0 && (
-              <div class="meta-row">
-                {event.related.map((code) => <span class="mono">关联编号：{code}</span>)}
-              </div>
+              <div class="meta-row">{event.related.map((code) => <span class="mono">关联编号：{code}</span>)}</div>
             )}
           </li>
         ))}
       </ol>
-
       <div class="empty-state" id="timeline-empty" hidden>
         <h2>这一段还是空白</h2>
-        <p>不是没有故事，是时间点还没从旧稿里摘出来。</p>
+        <p>时间点还没从旧稿里摘出来，页面暂时空着。</p>
       </div>
     </div>
   </section>
 </BaseLayout>
-
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-era-filter]');
   const items = document.querySelectorAll<HTMLElement>('.timeline-item');
   const empty = document.getElementById('timeline-empty');
-
   buttons.forEach((button) => {
     button.addEventListener('click', () => {
       const era = button.dataset.eraFilter ?? 'all';
       let visible = 0;
-
       buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
-
       items.forEach((item) => {
         const show = era === 'all' || item.dataset.era === era;
         item.hidden = !show;
+        item.style.display = show ? '' : 'none';
         if (show) visible += 1;
       });
-
       if (empty) empty.hidden = visible !== 0;
     });
   });

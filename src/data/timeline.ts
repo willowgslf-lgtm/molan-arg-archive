@@ -1,8 +1,4 @@
-export type TimelineEra = {
-  id: string;
-  label: string;
-};
-
+export type TimelineEra = { id: string; label: string };
 export type TimelineEvent = {
   id: string;
   era: string;
@@ -29,7 +25,7 @@ export const timelineEvents: TimelineEvent[] = [
     time: '时间待校订',
     title: '早期规则与计数异常',
     location: '待导入旧稿',
-    summary: '计数和早期规则的时间点还没校订。等设定稿导入后，再补具体章节和出处。',
+    summary: '计数和早期规则的时间点还没对齐。设定稿导入后，再补具体章节和出处。',
     confidence: 'fragment',
     related: ['ML-RULE-001']
   },

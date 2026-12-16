@@ -8,7 +8,7 @@ const body = encodeURIComponent([
   '对应篇目：',
   '问题位置：章节、段落或截图编号',
   '原文依据：',
-  '你希望改成：'
+  '希望改成：'
 ].join('\n'));
 const mailto = `mailto:${siteConfig.feedbackEmail}?subject=${subject}&body=${body}`;
 ---
@@ -17,25 +17,23 @@ const mailto = `mailto:${siteConfig.feedbackEmail}?subject=${subject}&body=${bod
   <section class="panel bevel">
     <h1 class="panel-title">纠错和补稿</h1>
     <div class="panel-body">
-      <p>时间线对不上、人名改漏、章节缺失，都可以发过来。最好带上文件名、章节和原文依据，后面改起来不用来回猜。</p>
-
+      <p>时间线冲突、人名漏改、章节缺失，都可以发邮件。最好附上文件名、章节和原文，省得来回猜。</p>
       <div class="feedback-grid">
         <article class="inset" style="padding:16px;">
           <h2 style="margin-top:0;">邮件</h2>
           <p>邮箱：<a href={`mailto:${siteConfig.feedbackEmail}`}>{siteConfig.feedbackEmail}</a></p>
-          <p>适合发 Word、Markdown、截图，或者一次整理好几处问题。</p>
+          <p>Word、Markdown、截图，或者一次整理好的几处问题，都适合放在邮件里。</p>
           <a class="button primary" href={mailto}>按模板写邮件</a>
         </article>
-
         <article class="inset" style="padding:16px;">
           <h2 style="margin-top:0;">GitHub</h2>
           <p>仓库：<a href={repoUrl} target="_blank" rel="noreferrer">{siteConfig.owner}/{siteConfig.repo}</a></p>
-          <p>适合记录明确的错别字、死链、页面问题和可公开追踪的修改。</p>
+          <p>错别字、死链和页面问题，可以提到 Issue 里。</p>
           <a class="button" href={issuesUrl} target="_blank" rel="noreferrer">提交 Issue</a>
         </article>
       </div>
-
-      <p style="margin-bottom:0;color:var(--muted);">如果只是想催更，也可以写在邮件里。我看到会回，但不保证不装死。</p>
-    </div>
+      <p style="margin-bottom:0;color:var(--muted);">其他想说的，也可以写在邮件里。</p>
+    </div
+div>
   </section>
 </BaseLayout>
