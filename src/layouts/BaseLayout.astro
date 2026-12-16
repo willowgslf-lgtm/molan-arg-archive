@@ -40,42 +40,33 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, '')}`;
     <a class="skip-link" href="#main-content">跳到主要内容</a>
     <div class="shell">
       <div class="top-strip">
-        <span>STATIC ARCHIVE TERMINAL // 末栏资料查询版</span>
-        <span>GitHub Pages · 无账号 · 本地阅读偏好</span>
+        <span>末栏旧稿检索页 · 整理版</span>
+        <span>静态页面 · 无需登录 · 阅读偏好留在本机</span>
       </div>
 
       <header class="masthead bevel">
         <a href={withBase('')} class="site-seal" aria-label="返回首页">末</a>
         <div>
           <h1>{siteConfig.title}</h1>
-          <p>公开情报 · 剧情卷宗 · 时间线 · 人物设定</p>
+          <p>剧情、情报、时间线和人物记录。旧稿没对齐的地方，先留着。</p>
         </div>
-        <div class="status-stamp">ARCHIVE BUILD 0.1</div>
+        <div class="status-stamp">整理版 0.1</div>
       </header>
 
       <nav class="nav-grid bevel" aria-label="主导航">
         {navItems.map((item) => (
-          <a
-            href={withBase(item.href)}
-            aria-current={active === item.href ? 'page' : undefined}
-          >
-            {item.label}
-          </a>
+          <a href={withBase(item.href)} aria-current={active === item.href ? 'page' : undefined}>{item.label}</a>
         ))}
       </nav>
 
       <div class="bulletin" aria-label="站点提示">
         <span class="bulletin-label">公告</span>
         <div class="bulletin-window">
-          <span class="bulletin-track">
-            这里先放档案结构和示例，旧稿还没导入，别把示例当成正式设定。反馈邮箱 {siteConfig.feedbackEmail}。
-          </span>
+          <span class="bulletin-track">架子刚搭好，里面几篇是占位说明，不是正式剧情。旧稿会慢慢搬进来。缺章、错名或时间线问题，可以发邮件到 {siteConfig.feedbackEmail}。</span>
         </div>
       </div>
 
-      <main id="main-content">
-        <slot />
-      </main>
+      <main id="main-content"><slot /></main>
 
       <footer class="footer bevel">
         <p>
@@ -84,7 +75,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, '')}`;
           <a href={issuesUrl} target="_blank" rel="noreferrer">纠错 / 缺稿</a>
         </p>
         <p>邮箱：<a href={`mailto:${siteConfig.feedbackEmail}`}>{siteConfig.feedbackEmail}</a></p>
-        <p>© {year} {siteConfig.owner}。虚构作品资料，和现实机构无关。</p>
+        <p>© {year} {siteConfig.owner}。故事为虚构内容，与现实中的机构、事件和个人无关。</p>
       </footer>
     </div>
 

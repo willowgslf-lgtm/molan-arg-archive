@@ -4,7 +4,7 @@ export const siteConfig = {
   owner: 'willowgslf-lgtm',
   repo: 'molan-arg-archive',
   feedbackEmail: 'willogslf@gmail.com',
-  description: '《末栏》的情报、剧情、时间线和人物资料查询站。'
+  description: '散落的旧稿、时间线和人物记录，都先放在这里。'
 };
 
 export const repoUrl = `https://github.com/${siteConfig.owner}/${siteConfig.repo}`;
