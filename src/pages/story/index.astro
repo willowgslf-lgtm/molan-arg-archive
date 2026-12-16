@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArchiveCard from '../../components/ArchiveCard.astro';
+import { eraLabels } from '../../data/labels';
+
+const entries = (await getCollection('archives'))
+  .filter((entry) => ['story', 'update'].includes(entry.data.type))
+  .sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? ''));
+
+const eras = Object.entries(eraLabels).filter(([id]) => id !== 'all');
+---
+
+<BaseLayout title="剧情卷宗" active="/story/">
+  <section class="panel bevel">
+    <h1 class="panel-title">剧情卷宗 <span class="mono">STORY FILES</span></h1>
+    <div class="panel-body">
+      <p style="margin-top:0;">这里放正文、修订稿、章节索引和更新记录。只有大纲的篇目会标成大纲，不会补一段假正文。</p>
+
+      <div class="filter-bar" data-filter-root data-include-types="story,update">
+        <div class="field">
+          <label for="story-search">搜索章节</label>
+          <input id="story-search" data-filter-search type="search" placeholder="章节名、角色、地点、关键词" />
+        </div>
+        <div class="field">
+          <label for="story-era">卷 / 年代</label>
+          <select id="story-era" data-filter-key="era">
+            <option value="all">全部</option>
+            {eras.map(([value, label]) => <option value={value}>{label}</option>)}
+          </select>
+        </div>
+        <p class="filter-result-note" data-filter-count style="grid-column:1/-1;margin-bottom:0;"></p>
+        <div class="entry-list" style="grid-column:1/-1;">
+          {entries.map((entry) => <ArchiveCard entry={entry} />)}
+        </div>
+        <div class="empty-state" data-filter-empty hidden style="grid-column:1/-1;">
+          <h2>这一卷还没上架</h2>
+          <p>旧稿导入后会出现在这里。缺正文的篇目会保留索引，方便之后接着写。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script src="../../scripts/filter.ts"></script>

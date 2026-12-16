@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArchiveCard from '../../components/ArchiveCard.astro';
+
+const entries = (await getCollection('archives'))
+  .filter((entry) => entry.data.type === 'character')
+  .sort((a, b) => a.data.title.localeCompare(b.data.title, 'zh-CN'));
+---
+
+<BaseLayout title="人物志" active="/characters/">
+  <section class="panel bevel">
+    <h1 class="panel-title">人物志 <span class="mono">CHARACTERS</span></h1>
+    <div class="panel-body">
+      <p style="margin-top:0;">先记他们是谁，想要什么，怕什么，说话是什么口气。以后写任务时，先翻这一页。</p>
+
+      <div class="filter-bar" data-filter-root data-include-types="character">
+        <div class="field" style="grid-column:1/-1;">
+          <label for="character-search">搜索人物</label>
+          <input id="character-search" data-filter-search type="search" placeholder="姓名、别名、阵营、关系" />
+        </div>
+        <p class="filter-result-note" data-filter-count style="grid-column:1/-1;margin-bottom:0;"></p>
+        <div class="entry-list" style="grid-column:1/-1;">
+          {entries.map((entry) => <ArchiveCard entry={entry} />)}
+        </div>
+        <div class="empty-state" data-filter-empty hidden style="grid-column:1/-1;">
+          <h2>人物页还没建</h2>
+          <p>把旧稿里的角色名和设定发我，或者等下一批资料导入后，从这里开始补。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script src="../../scripts/filter.ts"></script>

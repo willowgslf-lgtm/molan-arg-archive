@@ -1,0 +1,131 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArchiveCard from '../../components/ArchiveCard.astro';
+import { eraLabels, statusLabels, typeLabels } from '../../data/labels';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('archives');
+  return entries.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry }
+  }));
+}
+
+const { entry } = Astro.props;
+const { data, id } = entry;
+const { Content } = await render(entry);
+const base = import.meta.env.BASE_URL;
+
+const allEntries = await getCollection('archives');
+const related = allEntries
+  .filter((other) => other.id !== id)
+  .map((other) => ({
+    entry: other,
+    shared: other.data.tags.filter((tag) => data.tags.includes(tag)).length
+  }))
+  .filter((item) => item.shared > 0)
+  .sort((a, b) => b.shared - a.shared)
+  .slice(0, 3)
+  .map((item) => item.entry);
+
+const facts = [
+  { label: '阵营 / 位置', value: data.faction },
+  { label: '身份', value: data.role },
+  { label: '首次出现', value: data.firstAppearance },
+  { label: '目标', value: data.goals },
+  { label: '恐惧与弱点', value: data.fears },
+  { label: '说话方式', value: data.speechStyle }
+].filter((item) => Boolean(item.value));
+---
+
+<BaseLayout title={data.title} active="/archive/">
+  <article>
+    <header class="article-head bevel">
+      <div class="meta-row">
+        <span class="badge type">{typeLabels[data.type] ?? data.type}</span>
+        <span class={`badge ${data.status}`}>{statusLabels[data.status] ?? data.status}</span>
+        {data.era && <span class="badge era">{eraLabels[data.era] ?? data.era}</span>}
+        <span>{data.code}</span>
+        {data.date && <span>{data.date}</span>}
+      </div>
+      <h1>{data.title}</h1>
+      <p style="margin-bottom:0;color:#443b2d;">{data.summary}</p>
+    </header>
+
+    <div class="article-body bevel">
+      {data.status === 'limited' && (
+        <div class="sealed-warning">这页只放目前能公开的内容。没导入的答案还不能算答案。</div>
+      )}
+      {data.status === 'sealed' && (
+        <div class="sealed-warning">这是封存档案。当前页面不包含未公开正文，解锁方式以后单独设计。</div>
+      )}
+
+      {data.aliases.length > 0 && (
+        <p><strong>别名：</strong>{data.aliases.join('、')}</p>
+      )}
+
+      {facts.length > 0 && (
+        <section class="fact-grid" aria-label="人物资料">
+          {facts.map((fact) => (
+            <div class="fact-item">
+              <h2>{fact.label}</h2>
+              <p>{fact.value}</p>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {data.abilities.length > 0 && (
+        <section>
+          <h2>能力与资源</h2>
+          <ul>{data.abilities.map((item) => <li>{item}</li>)}</ul>
+        </section>
+      )}
+
+      {data.taskFit.length > 0 && (
+        <section>
+          <h2>可承接的任务类型</h2>
+          <p>{data.taskFit.join('、')}</p>
+        </section>
+      )}
+
+      {data.relationships.length > 0 && (
+        <section>
+          <h2>关系</h2>
+          <ul class="relation-list">
+            {data.relationships.map((relation) => (
+              <li>
+                <strong>{relation.name}</strong>
+                <span>{relation.relation}</span>
+                {relation.note && <p>{relation.note}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <Content />
+
+      {data.source && (
+        <p class="source-note">来源记录：{data.source}</p>
+      )}
+
+      <div class="pager-row">
+        <a class="button" href={`${base}archive/`}>返回档案库</a>
+        <a class="button" href={`${base}story/`}>去看剧情卷宗</a>
+      </div>
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="panel bevel" style="margin-top:14px;">
+      <h2 class="panel-title">相关档案</h2>
+      <div class="panel-body">
+        <div class="entry-list">
+          {related.map((entry) => <ArchiveCard entry={entry} />)}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

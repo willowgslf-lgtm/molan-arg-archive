@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig, issuesUrl, repoUrl } from '../data/site';
+
+const subject = encodeURIComponent('《末栏》档案站纠错 / 补稿');
+const body = encodeURIComponent([
+  '资料类型：缺章 / 人名冲突 / 时间线错误 / 其他',
+  '对应篇目：',
+  '问题位置：章节、段落或截图编号',
+  '原文依据：',
+  '你希望改成：'
+].join('\n'));
+const mailto = `mailto:${siteConfig.feedbackEmail}?subject=${subject}&body=${body}`;
+---
+
+<BaseLayout title="纠错与补稿" active="/feedback/">
+  <section class="panel bevel">
+    <h1 class="panel-title">纠错和补稿</h1>
+    <div class="panel-body">
+      <p>时间线对不上、人名改漏、章节缺失，都可以发过来。最好带上文件名、章节和原文依据，后面改起来不用来回猜。</p>
+
+      <div class="feedback-grid">
+        <article class="inset" style="padding:16px;">
+          <h2 style="margin-top:0;">邮件</h2>
+          <p>邮箱：<a href={`mailto:${siteConfig.feedbackEmail}`}>{siteConfig.feedbackEmail}</a></p>
+          <p>适合发 Word、Markdown、截图，或者一次整理好几处问题。</p>
+          <a class="button primary" href={mailto}>按模板写邮件</a>
+        </article>
+
+        <article class="inset" style="padding:16px;">
+          <h2 style="margin-top:0;">GitHub</h2>
+          <p>仓库：<a href={repoUrl} target="_blank" rel="noreferrer">{siteConfig.owner}/{siteConfig.repo}</a></p>
+          <p>适合记录明确的错别字、死链、页面问题和可公开追踪的修改。</p>
+          <a class="button" href={issuesUrl} target="_blank" rel="noreferrer">提交 Issue</a>
+        </article>
+      </div>
+
+      <p style="margin-bottom:0;color:var(--muted);">如果只是想催更，也可以写在邮件里。我看到会回，但不保证不装死。</p>
+    </div>
+  </section>
+</BaseLayout>
