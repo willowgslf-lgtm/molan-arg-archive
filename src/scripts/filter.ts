@@ -38,6 +38,7 @@ function initFilter(root: FilterRoot) {
       const matchesFixedType = fixedTypes.length === 0 || fixedTypes.includes(item.dataset.type ?? '');
       const visible = matchesKeyword && matchesSelects && matchesFixedType;
       item.hidden = !visible;
+      item.style.display = visible ? '' : 'none';
       if (visible) visibleCount += 1;
     });
 
