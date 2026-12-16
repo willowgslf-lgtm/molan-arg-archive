@@ -55,18 +55,27 @@ const withBase = (path: string) => `${base}${path.replace(/^\//, '')}`;
 
       <nav class="nav-grid bevel" aria-label="主导航">
         {navItems.map((item) => (
-          <a href={withBase(item.href)} aria-current={active === item.href ? 'page' : undefined}>{item.label}</a>
+          <a
+            href={withBase(item.href)}
+            aria-current={active === item.href ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
         ))}
       </nav>
 
       <div class="bulletin" aria-label="站点提示">
         <span class="bulletin-label">公告</span>
         <div class="bulletin-window">
-          <span class="bulletin-track">架子刚搭好，里面几篇是占位说明，不是正式剧情。旧稿会慢慢搬进来。缺章、错名或时间线问题，可以发邮件到 {siteConfig.feedbackEmail}。</span>
+          <span class="bulletin-track">
+            欧洲线七天、中国卷五篇、前传重编版和几篇番外已经搬进来。缺章、错名或时间线对不上，可以发邮件到 {siteConfig.feedbackEmail}。
+          </span>
         </div>
       </div>
 
-      <main id="main-content"><slot /></main>
+      <main id="main-content">
+        <slot />
+      </main>
 
       <footer class="footer bevel">
         <p>
