@@ -1,0 +1,54 @@
+name: Import story bundle
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/import-content.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-content
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download and apply content bundle
+        env:
+          BUNDLE_URL: https://aka.doubaocdn.com/s/RqMCTVJZ0M
+        run: |
+          set -euo pipefail
+          curl -fL --retry 2 "$BUNDLE_URL" -o /tmp/molan-import-bundle.zip
+          mkdir -p /tmp/molan-bundle
+          unzip -q /tmp/molan-import-bundle.zip -d /tmp/molan-bundle
+
+          cp -a /tmp/molan-bundle/src/. src/
+
+          if [ -f /tmp/molan-bundle/deletions.txt ]; then
+            while IFS= read -r file_path; do
+              [ -n "$file_path" ] || continue
+              rm -f "$file_path"
+            done < /tmp/molan-bundle/deletions.txt
+          fi
+
+          git config user.name "molan-import-bot"
+          git config user.email "willowgslf@gmail.com"
+          git add src/content/archives src/layouts/BaseLayout.astro
+
+          if git diff --cached --quiet; then
+            echo "No content changes to commit."
+          else
+            git commit -m "content: 导入欧洲线中国卷和前传正文"
+            git push origin HEAD:main
+          fi
