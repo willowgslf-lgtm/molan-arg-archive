@@ -1,0 +1,16 @@
+{
+  "name": "molan-arg-archive",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "《末栏》ARG 公开情报、剧情卷宗与线索档案站",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview --host 0.0.0.0",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.1.0"
+  }
+}
