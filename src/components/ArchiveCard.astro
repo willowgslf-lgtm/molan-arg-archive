@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { eraLabels, statusLabels, typeLabels } from '../data/labels';
+
+interface Props {
+  entry: CollectionEntry<'archives'>;
+}
+
+const { entry } = Astro.props;
+const { data, id } = entry;
+const base = import.meta.env.BASE_URL;
+const searchText = [
+  data.title,
+  data.code,
+  data.summary,
+  data.category,
+  data.source ?? '',
+  ...data.tags,
+  ...(data.aliases ?? [])
+].join(' ');
+---
+
+<article
+  class="entry-card"
+  data-filter-item
+  data-search={searchText}
+  data-type={data.type}
+  data-status={data.status}
+  data-era={data.era ?? ''}
+>
+  <div class="meta-row">
+    <span class={`badge type`}>{typeLabels[data.type] ?? data.type}</span>
+    <span class={`badge ${data.status}`}>{statusLabels[data.status] ?? data.status}</span>
+    {data.era && <span class="badge era">{eraLabels[data.era] ?? data.era}</span>}
+    <span>{data.code}</span>
+    {data.date && <span>{data.date}</span>}
+  </div>
+  <h3>
+    <a href={`${base}archive/${id}/`}>{data.title}</a>
+  </h3>
+  <p>{data.summary}</p>
+  <div class="meta-row">
+    <span>分类：{data.category}</span>
+    {data.tags.slice(0, 4).map((tag) => <span>#{tag}</span>)}
+  </div>
+</article>
