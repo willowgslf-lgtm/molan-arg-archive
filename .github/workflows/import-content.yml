@@ -1,4 +1,4 @@
-name: Import story bundle
+name: Import content bundle
 
 on:
   workflow_dispatch:
@@ -26,7 +26,7 @@ jobs:
 
       - name: Download and apply content bundle
         env:
-          BUNDLE_URL: https://aka.doubaocdn.com/s/RqMCTVJZ0M
+          BUNDLE_URL: https://aka.doubaocdn.com/s/DIEewqNpjm
         run: |
           set -euo pipefail
           curl -fL --retry 2 "$BUNDLE_URL" -o /tmp/molan-import-bundle.zip
@@ -34,6 +34,11 @@ jobs:
           unzip -q /tmp/molan-import-bundle.zip -d /tmp/molan-bundle
 
           cp -a /tmp/molan-bundle/src/. src/
+
+          if [ -d /tmp/molan-bundle/public ]; then
+            mkdir -p public
+            cp -a /tmp/molan-bundle/public/. public/
+          fi
 
           if [ -f /tmp/molan-bundle/deletions.txt ]; then
             while IFS= read -r file_path; do
@@ -44,11 +49,11 @@ jobs:
 
           git config user.name "molan-import-bot"
           git config user.email "willowgslf@gmail.com"
-          git add src/content/archives src/layouts/BaseLayout.astro
+          git add src public
 
           if git diff --cached --quiet; then
             echo "No content changes to commit."
           else
-            git commit -m "content: 导入欧洲线中国卷和前传正文"
+            git commit -m "content: 导入主要角色档案与阶段图"
             git push origin HEAD:main
           fi
