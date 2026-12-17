@@ -1,6 +1,7 @@
 name: Deploy to GitHub Pages
 
 # Pages Source 需设置为 GitHub Actions。
+# deploy trigger: character profiles 2026-12-17
 on:
   push:
     branches: [main]
