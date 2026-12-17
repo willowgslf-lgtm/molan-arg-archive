@@ -35,6 +35,15 @@ const archives = defineCollection({
           note: z.string().optional()
         })
       )
+      .default([]),
+    gallery: z
+      .array(
+        z.object({
+          src: z.string(),
+          alt: z.string(),
+          caption: z.string().optional()
+        })
+      )
       .default([])
   })
 });

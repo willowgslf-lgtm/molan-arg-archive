@@ -1,8 +1,8 @@
 ---
-title: 人物档案索引
+title: 人物建档规范
 code: CHAR-INDEX
-type: character
-category: 人物志
+type: rule
+category: 建档规范
 status: public
 date: 2026-12-16
 era: all

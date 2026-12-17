@@ -59,6 +59,25 @@ const facts = [
         </section>
       )}
 
+      {data.gallery.length > 0 && (
+        <section class="character-gallery" aria-label="角色设定图">
+          <h2>阶段形象</h2>
+          <div class="gallery-grid">
+            {data.gallery.map((image) => {
+              const src = image.src.startsWith('http')
+                ? image.src
+                : `${base}${image.src.replace(/^\//, '')}`;
+              return (
+                <figure>
+                  <img src={src} alt={image.alt} loading="lazy" />
+                  {image.caption && <figcaption>{image.caption}</figcaption>}
+                </figure>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       {data.abilities.length > 0 && <section><h2>能力与资源</h2><ul>{data.abilities.map((item) => <li>{item}</li>)}</ul></section>}
       {data.taskFit.length > 0 && <section><h2>适合的任务</h2><p>{data.taskFit.join('、')}</p></section>}
       {data.relationships.length > 0 && (
@@ -88,3 +107,37 @@ const facts = [
     </section>
   )}
 </BaseLayout>
+
+<style>
+  .character-gallery {
+    margin: 22px 0;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .character-gallery figure {
+    margin: 0;
+    padding: 10px;
+    border: 1px solid rgba(87, 72, 48, 0.22);
+    background: rgba(255, 252, 244, 0.72);
+  }
+
+  .character-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid rgba(87, 72, 48, 0.16);
+    background: #e8e5df;
+  }
+
+  .character-gallery figcaption {
+    padding: 9px 2px 2px;
+    color: #665b49;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+</style>

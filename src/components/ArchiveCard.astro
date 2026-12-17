@@ -18,6 +18,14 @@ const searchText = [
   ...data.tags,
   ...(data.aliases ?? [])
 ].join(' ');
+
+const cover = data.gallery?.[0];
+const coverFileName = cover?.src.split('/').pop()?.replace(/\.[^.]+$/, '.jpg');
+const coverSrc = cover
+  ? cover.src.startsWith('http')
+    ? cover.src
+    : `${base}characters/thumbs/${coverFileName}`
+  : null;
 ---
 
 <article
@@ -28,6 +36,11 @@ const searchText = [
   data-status={data.status}
   data-era={data.era ?? ''}
 >
+  {coverSrc && (
+    <a class="card-cover" href={`${base}archive/${id}/`} aria-label={`查看${data.title}`}>
+      <img src={coverSrc} alt={cover?.alt ?? data.title} loading="lazy" />
+    </a>
+  )}
   <div class="meta-row">
     <span class={`badge type`}>{typeLabels[data.type] ?? data.type}</span>
     <span class={`badge ${data.status}`}>{statusLabels[data.status] ?? data.status}</span>
@@ -44,3 +57,25 @@ const searchText = [
     {data.tags.slice(0, 4).map((tag) => <span>#{tag}</span>)}
   </div>
 </article>
+
+<style>
+  .card-cover {
+    display: block;
+    margin: -2px 0 12px;
+    overflow: hidden;
+    border: 1px solid rgba(87, 72, 48, 0.2);
+    background: #e8e5df;
+  }
+
+  .card-cover img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform 180ms ease;
+  }
+
+  .card-cover:hover img {
+    transform: scale(1.015);
+  }
+</style>
